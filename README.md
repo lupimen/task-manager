@@ -1,4 +1,4 @@
-# Waypoint — Task Manager (Kanban)
+# Task Manager (Kanban)
 
 A small full-stack task manager built with **Java 17 + Spring Boot 3**, backed by an
 embedded **H2** database, with a drag-and-drop **Kanban board** front end (plain
