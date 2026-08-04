@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Task Board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar__brand">
+    <span class="topbar__mark">&#9671;</span>
+    <span class="topbar__name">Task Manager</span>
+  </div>
+  <div class="topbar__meta">
+    <span id="task-count" class="topbar__count">0 tasks</span>
+    <button id="new-task-btn" class="btn btn--primary">+ New task</button>
+  </div>
+</header>
+
+<main class="board" id="board">
+  <!-- Columns are rendered by app.js -->
+</main>
+
+<!-- Task editor modal -->
+<div class="modal-backdrop" id="modal-backdrop">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <form id="task-form">
+      <div class="modal__header">
+        <h2 id="modal-title">New task</h2>
+        <button type="button" class="modal__close" id="modal-close" aria-label="Close">&times;</button>
+      </div>
+
+      <input type="hidden" id="task-id">
+
+      <label class="field">
+        <span class="field__label">Title</span>
+        <input type="text" id="task-title" maxlength="120" placeholder="e.g. Draft the onboarding email" required>
+      </label>
+
+      <label class="field">
+        <span class="field__label">Description</span>
+        <textarea id="task-description" maxlength="2000" rows="3" placeholder="Add any useful detail…"></textarea>
+      </label>
+
+      <div class="field-row">
+        <label class="field">
+          <span class="field__label">Column</span>
+          <select id="task-status">
+            <option value="NOT_STARTED">Not Started</option>
+            <option value="IN_PROGRESS">In-Progress</option>
+            <option value="DONE">Done</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span class="field__label">Priority</span>
+          <select id="task-priority">
+            <option value="LOW">Low</option>
+            <option value="MEDIUM" selected>Medium</option>
+            <option value="HIGH">High</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span class="field__label">Due date</span>
+          <input type="date" id="task-due-date">
+        </label>
+      </div>
+
+      <p class="field__error" id="form-error" hidden></p>
+
+      <div class="modal__footer">
+        <button type="button" id="delete-task-btn" class="btn btn--danger" hidden>Delete</button>
+        <div class="modal__footer-right">
+          <button type="button" class="btn btn--ghost" id="cancel-btn">Cancel</button>
+          <button type="submit" class="btn btn--primary">Save task</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
